@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ALICE in Wonderland — 앨리스 퀼트·콜라주전</title>
+    <meta
+      name="description"
+      content="시간을 돌리고, 한 모금 마시고, 한 입 맛보세요. 끝없이 떨어지는 앨리스의 퀼트·콜라주 전시 무빙 웹포스터." />
+    <script>
+      function fitPoster() {
+        var vv = window.visualViewport;
+        var w = Math.max(document.documentElement.clientWidth, vv ? vv.width : 0, innerWidth);
+        var hgt = Math.max(document.documentElement.clientHeight, vv ? vv.height : 0, innerHeight);
+        var nx = w / 1536;
+        var ny = hgt / 864;
+        var MAX_STRETCH = 1.08; // 가로로 최대 8%만 늘림(눈에 거의 안 띔) → 잘리는 양을 줄임
+        var sx, sy, padY = 0, cutY = 0;
+        if (hgt / w > 864 / 1536) {
+          // 세로로 긴 화면: 가로에 맞추고 위아래는 배경으로 채움
+          sx = sy = nx;
+          padY = (hgt - 864 * sy) / 2;
+        } else {
+          // 가로로 넓은 화면: 가로는 꽉 채우고, 세로는 살짝만 넘치게(넘친 만큼만 잘림)
+          sx = nx;
+          sy = Math.max(ny, nx / MAX_STRETCH);
+          cutY = Math.max(0, (864 * sy - hgt) / sy); // 잘려나가는 세로(포스터 px)
+        }
+        var cutTop = cutY * 0.5; // 위아래 같은 양씩 자름
+        var root = document.documentElement.style;
+        root.setProperty('--poster-sx', sx);
+        root.setProperty('--poster-sy', sy);
+        root.setProperty('--poster-x', '0px');
+        root.setProperty('--poster-y', (padY - cutTop * sy) + 'px');
+        root.setProperty('--cut-top', cutTop + 'px');
+        root.setProperty('--cut-bottom', (cutY - cutTop) + 'px');
+      }
+      fitPoster();
+      ['DOMContentLoaded', 'load', 'resize', 'orientationchange', 'fullscreenchange'].forEach(function (e) {
+        window.addEventListener(e, fitPoster);
+      });
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', fitPoster);
+    </script>
+    <link rel="stylesheet" href="style.css?v=screen-fit-v9" />
+    <script defer src="assets/jquery.min.js"></script>
+    <script defer src="script.js?v=screen-fit-v9"></script>
+  </head>
+  <body>
+    <div class="poster-frame">
+      <main class="poster">
+        <div class="descent-stage">
+          <div class="world" aria-hidden="true"> </div>
+          <div class="tea-world" aria-hidden="true"> </div>
+          <div class="vignette" aria-hidden="true"> </div>
+          <div class="grain" aria-hidden="true"> </div>
+          <section class="fall-scene" aria-label="토끼굴을 떨어지는 앨리스">
+            <div class="depth-rings" aria-hidden="true">
+              <i> </i>
+              <i> </i>
+              <i> </i>
+            </div>
+            <div class="falling-objects" aria-hidden="true">
+              <span
+                class="fall-item card"
+                style="left: 18%; top: 4%; --tilt: -19deg; animation-delay: -0s">
+                <small>A</small>♥</span>
+              <span
+                class="fall-item book"
+                style="left: 70%; top: 13%; --tilt: 24deg; animation-delay: -1.3s">
+              </span>
+              <span
+                class="fall-item card"
+                style="left: 87%; top: 64%; --tilt: 16deg; animation-delay: -2.6s; color: #243e3c">
+                <small>A</small>♠</span>
+              <span
+                class="fall-item teacup"
+                style="left: 40%; top: 79%; --tilt: -17deg; animation-delay: -3.9000000000000004s">
+              </span>
+              <span
+                class="fall-item card"
+                style="left: 54%; top: 30%; --tilt: 32deg; animation-delay: -5.2s">
+                <small>A</small>♦</span>
+              <span
+                class="fall-item fall-key"
+                style="left: 79%; top: 46%; --tilt: -28deg; animation-delay: -6.5s">⚿</span>
+              <span
+                class="fall-item card"
+                style="
+                  left: 8%;
+                  top: 64%;
+                  --tilt: 18deg;
+                  animation-delay: -7.800000000000001s;
+                  color: #243e3c;
+                ">
+                <small>A</small>♣</span>
+              <span
+                class="fall-item card"
+                style="left: 70%; top: 88%; --tilt: -24deg; animation-delay: -9.1s">
+                <small>A</small>♥</span>
+              <span
+                class="fall-item mini-watch"
+                style="left: 11%; top: 20%; --tilt: 15deg; animation-delay: -10.4s">
+              </span>
+              <span
+                class="fall-item hat-patch"
+                style="left: 84%; top: 3%; --tilt: -15deg; animation-delay: -11.700000000000001s">
+              </span>
+              <span
+                class="fall-item card"
+                style="left: 38%; top: 51%; --tilt: 27deg; animation-delay: -13s">
+                <small>A</small>♦</span>
+            </div>
+            <svg class="curved-invitation" viewBox="0 0 650 200" aria-hidden="true">
+              <defs>
+                <path id="follow" d="M24 160Q190 -65 570 102" />
+              </defs>
+              <text>
+                <textPath href="#follow" startOffset="4%">Follow the white rabbit…</textPath>
+              </text>
+            </svg>
+            <div class="fixed-collage" aria-hidden="true">
+              <span class="rabbit-patch"> </span>
+              <span class="grin-patch"> </span>
+              <span class="rose rose-a">✿</span>
+              <span class="rose rose-b">✿</span>
+              <span class="hole-soldiers cast-art soldier-cast"> </span>
+              <span class="hole-queen cast-art queen-cast"> </span>
+              <span class="stitched-heart">♥</span>
+              <span class="scrap-star">✦</span>
+              <span class="paper-arrow">THIS WAY<small>the rabbit hole</small> </span>
+            </div>
+            <div class="alice-float">
+              <div class="alice-scale">
+                <img
+                  class="alice"
+                  src="assets/falling-alice-v11.webp"
+                  alt="긴 털실 머리와 푸른 퀼트 드레스가 위로 흩날리며 토끼굴을 떨어지는 앨리스"
+                  draggable="false" />
+              </div>
+            </div>
+            <p class="fall-caption">Curiouser <em>&</em> curiouser…</p>
+            <button class="treat drink" aria-label="DRINK ME 유리병을 마셔 앨리스를 작게 만들기">
+              <span class="prop bottle" aria-hidden="true"> </span>
+              <span class="treat-label">DRINK ME!<small>한 모금, 작아져요</small> </span>
+            </button>
+            <button class="treat eat" aria-label="EAT ME 케이크를 먹어 앨리스를 크게 만들기">
+              <span class="prop cake" aria-hidden="true"> </span>
+              <span class="treat-label">EAT ME!<small>한 입, 커져요</small> </span>
+            </button>
+            <span class="size-note" aria-live="polite"></span>
+          </section>
+          <div class="night-atmosphere" aria-hidden="true"> </div>
+          <section
+            class="tea-scene"
+            aria-label="정원에서 캐릭터들과 티타임을 즐기는 앨리스"
+            aria-hidden="true">
+            <div class="tea-cloud-window" aria-hidden="true">
+              <div class="sky-fabric"> </div>
+              <span class="moving-cloud cloud-one">
+                <svg viewBox="0 0 240 100" aria-hidden="true">
+                  <defs>
+                    <pattern id="cloud-weave" width="5" height="5" patternUnits="userSpaceOnUse">
+                      <path d="M0 1H5M1 0V5" stroke="#a9b4b2" stroke-opacity=".24" />
+                    </pattern>
+                  </defs>
+                  <path
+                    class="cloud-fill"
+                    d="M22 79C-2 64 12 34 39 39C42 5 86 4 101 29C119 11 146 19 151 40C184 21 205 41 200 59C228 53 241 80 218 89H33Z" />
+                  <path
+                    class="cloud-texture"
+                    d="M22 79C-2 64 12 34 39 39C42 5 86 4 101 29C119 11 146 19 151 40C184 21 205 41 200 59C228 53 241 80 218 89H33Z"
+                    fill="url(#cloud-weave)" />
+                  <path
+                    class="cloud-stitch"
+                    d="M25 75C7 62 18 39 43 44C47 13 83 13 99 37C117 19 144 24 147 48C176 29 203 45 193 66C220 60 231 79 215 83H36Z" />
+                </svg>
+              </span>
+              <span class="moving-cloud cloud-two">
+                <svg viewBox="0 0 240 100" aria-hidden="true">
+                  <defs>
+                    <pattern
+                      id="cloud-weave-two"
+                      width="5"
+                      height="5"
+                      patternUnits="userSpaceOnUse">
+                      <path d="M0 1H5M1 0V5" stroke="#a9b4b2" stroke-opacity=".24" />
+                    </pattern>
+                  </defs>
+                  <path
+                    class="cloud-fill"
+                    d="M22 79C-2 64 12 34 39 39C42 5 86 4 101 29C119 11 146 19 151 40C184 21 205 41 200 59C228 53 241 80 218 89H33Z" />
+                  <path
+                    class="cloud-texture"
+                    d="M22 79C-2 64 12 34 39 39C42 5 86 4 101 29C119 11 146 19 151 40C184 21 205 41 200 59C228 53 241 80 218 89H33Z"
+                    fill="url(#cloud-weave-two)" />
+                  <path
+                    class="cloud-stitch"
+                    d="M25 75C7 62 18 39 43 44C47 13 83 13 99 37C117 19 144 24 147 48C176 29 203 45 193 66C220 60 231 79 215 83H36Z" />
+                </svg>
+              </span>
+              <span class="moving-cloud cloud-three">
+                <svg viewBox="0 0 240 100" aria-hidden="true">
+                  <defs>
+                    <pattern
+                      id="cloud-weave-three"
+                      width="5"
+                      height="5"
+                      patternUnits="userSpaceOnUse">
+                      <path d="M0 1H5M1 0V5" stroke="#a9b4b2" stroke-opacity=".24" />
+                    </pattern>
+                  </defs>
+                  <path
+                    class="cloud-fill"
+                    d="M22 79C-2 64 12 34 39 39C42 5 86 4 101 29C119 11 146 19 151 40C184 21 205 41 200 59C228 53 241 80 218 89H33Z" />
+                  <path
+                    class="cloud-texture"
+                    d="M22 79C-2 64 12 34 39 39C42 5 86 4 101 29C119 11 146 19 151 40C184 21 205 41 200 59C228 53 241 80 218 89H33Z"
+                    fill="url(#cloud-weave-three)" />
+                  <path
+                    class="cloud-stitch"
+                    d="M25 75C7 62 18 39 43 44C47 13 83 13 99 37C117 19 144 24 147 48C176 29 203 45 193 66C220 60 231 79 215 83H36Z" />
+                </svg>
+              </span>
+            </div>
+            <svg
+              class="tea-night-sky"
+              viewBox="0 0 600 650"
+              preserveAspectRatio="none"
+              aria-hidden="true">
+              <defs>
+                <clipPath id="night-keyhole">
+                  <path d="M25 640V300C25 12 575 12 575 300V640Z" />
+                </clipPath>
+                <linearGradient id="midnight-cloth" x2=".8" y2="1">
+                  <stop stop-color="#182b52" />
+                  <stop offset=".6" stop-color="#263b61" />
+                  <stop offset="1" stop-color="#435a6a" />
+                </linearGradient>
+                <pattern id="night-weave" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <path d="M0 1H6M1 0V6" stroke="#d0c8bf" stroke-opacity=".12" stroke-width="1" />
+                </pattern>
+              </defs>
+              <g clip-path="url(#night-keyhole)">
+                <rect width="600" height="650" fill="url(#midnight-cloth)" />
+                <rect width="600" height="650" fill="url(#night-weave)" />
+                <path
+                  class="moon-applique"
+                  transform="translate(80 20)"
+                  d="M375 85A49 49 0 1 0 418 156A42 42 0 0 1 375 85Z" />
+                <g class="night-star" style="--star-delay: 0s; --star-speed: 2.5s">
+                  <path
+                    d="M120 142L122.6 147.4L128 150L122.6 152.6L120 158L117.4 152.6L112 150L117.4 147.4Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -0.57s; --star-speed: 3.2s">
+                  <path
+                    d="M210 89L211.95 93.05L216 95L211.95 96.95L210 101L208.05 96.95L204 95L208.05 93.05Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -1.14s; --star-speed: 3.9s">
+                  <path
+                    d="M330 120L333.25 126.75L340 130L333.25 133.25L330 140L326.75 133.25L320 130L326.75 126.75Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -1.71s; --star-speed: 4.6s">
+                  <path
+                    d="M435 204L436.95 208.05L441 210L436.95 211.95L435 216L433.05 211.95L429 210L433.05 208.05Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -2.28s; --star-speed: 2.5s">
+                  <path
+                    d="M145 274L146.95 278.05L151 280L146.95 281.95L145 286L143.05 281.95L139 280L143.05 278.05Z" />
+                </g>
+                <g
+                  class="night-star"
+                  style="--star-delay: -2.8499999999999996s; --star-speed: 3.2s">
+                  <path
+                    d="M275 232L277.6 237.4L283 240L277.6 242.6L275 248L272.4 242.6L267 240L272.4 237.4Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -3.42s; --star-speed: 3.9s">
+                  <path
+                    d="M365 304L366.95 308.05L371 310L366.95 311.95L365 316L363.05 311.95L359 310L363.05 308.05Z" />
+                </g>
+                <g
+                  class="night-star"
+                  style="--star-delay: -3.9899999999999998s; --star-speed: 4.6s">
+                  <path
+                    d="M235 377L237.6 382.4L243 385L237.6 387.6L235 393L232.4 387.6L227 385L232.4 382.4Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -4.56s; --star-speed: 2.5s">
+                  <path
+                    d="M345 444L346.95 448.05L351 450L346.95 451.95L345 456L343.05 451.95L339 450L343.05 448.05Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -5.13s; --star-speed: 3.2s">
+                  <path
+                    d="M200 524L201.95 528.05L206 530L201.95 531.95L200 536L198.05 531.95L194 530L198.05 528.05Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -5.699999999999999s; --star-speed: 3.9s">
+                  <path
+                    d="M420 537L422.6 542.4L428 545L422.6 547.6L420 553L417.4 547.6L412 545L417.4 542.4Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -6.27s; --star-speed: 4.6s">
+                  <path
+                    d="M285 574L286.95 578.05L291 580L286.95 581.95L285 586L283.05 581.95L279 580L283.05 578.05Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -6.84s; --star-speed: 2.5s">
+                  <path
+                    d="M103 199L104.3 201.7L107 203L104.3 204.3L103 207L101.7 204.3L99 203L101.7 201.7Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -7.409999999999999s; --star-speed: 3.2s">
+                  <path
+                    d="M390 106L391.3 108.7L394 110L391.3 111.3L390 114L388.7 111.3L386 110L388.7 108.7Z" />
+                </g>
+                <g
+                  class="night-star"
+                  style="--star-delay: -7.9799999999999995s; --star-speed: 3.9s">
+                  <path
+                    d="M302 321L303.3 323.7L306 325L303.3 326.3L302 329L300.7 326.3L298 325L300.7 323.7Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -8.549999999999999s; --star-speed: 4.6s">
+                  <path
+                    d="M170 426L171.3 428.7L174 430L171.3 431.3L170 434L168.7 431.3L166 430L168.7 428.7Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -9.12s; --star-speed: 2.5s">
+                  <path
+                    d="M452 319L453.95 323.05L458 325L453.95 326.95L452 331L450.05 326.95L446 325L450.05 323.05Z" />
+                </g>
+                <g class="night-star" style="--star-delay: -9.69s; --star-speed: 3.2s">
+                  <path
+                    d="M300 176L301.3 178.7L304 180L301.3 181.3L300 184L298.7 181.3L296 180L298.7 178.7Z" />
+                </g>
+                <path class="shooting-star" d="M140 140L230 95" />
+                <path
+                  d="M125 620Q220 540 300 597Q388 550 475 620"
+                  fill="none"
+                  stroke="#b7c4bc55"
+                  stroke-dasharray="4 6" />
+              </g>
+            </svg>
+            <div class="light-pull" style="--pull-distance: 0px; --cord-stretch: 1">
+              <svg
+                class="pull-cord"
+                viewBox="0 0 100 200"
+                preserveAspectRatio="none"
+                aria-hidden="true">
+                <path class="cord-shadow" d="M50 -20V131" />
+                <path class="cord-thread" d="M50 -20V131" />
+              </svg>
+              <button
+                type="button"
+                class="light-toggle"
+                aria-label="전등 줄을 아래로 당겨 정원을 밤으로 바꾸기"
+                aria-pressed="false"
+                tabindex="-1">
+                <span class="pull-bead" aria-hidden="true"> </span>
+                <span class="pull-instruction">PULL ME<small>살짝 당겨보세요</small> </span>
+              </button>
+            </div>
+            <div class="tea-character tea-alice">
+              <span
+                class="cast-art alice-seated animated-puppet"
+                role="img"
+                aria-label="컵을 든 팔을 움직이는 콜라주 앨리스">
+                <svg class="puppet-svg" viewBox="0 0 512 512" aria-hidden="true">
+                  <defs>
+                    <mask id="alice-body-mask">
+                      <rect width="512" height="512" fill="white" />
+                      <polygon
+                        points="119,222 145,202 180,210 191,228 264,222 266,264 190,276 178,301 211,321 193,348 148,335 124,285"
+                        fill="black" />
+                    </mask>
+                    <clipPath id="alice-arm-clip">
+                      <polygon
+                        points="119,222 145,202 180,210 191,228 264,222 266,264 190,276 178,301 211,321 193,348 148,335 124,285" />
+                    </clipPath>
+                    <mask id="alice-safe-arm">
+                      <rect width="512" height="512" fill="white" />
+                      <polygon
+                        points="104,0 420,0 420,225 302,265 244,253 218,227 188,217 150,220 108,183"
+                        fill="black" />
+                    </mask>
+                    <clipPath id="alice-fixed-head">
+                      <polygon
+                        points="104,0 420,0 420,225 302,265 244,253 218,227 188,217 150,220 108,183" />
+                    </clipPath>
+                  </defs>
+                  <image
+                    href="assets/alice-hairstyle-v17.webp"
+                    x="0"
+                    y="0"
+                    width="1536"
+                    height="1024"
+                    mask="url(#alice-body-mask)" />
+                  <g
+                    class="sipping-arm arm-alice"
+                    mask="url(#alice-safe-arm)"
+                    style="transform-origin: 198px 333px">
+                    <g clip-path="url(#alice-arm-clip)">
+                      <image
+                        href="assets/alice-hairstyle-v17.webp"
+                        x="0"
+                        y="0"
+                        width="1536"
+                        height="1024" />
+                    </g>
+                  </g>
+                  <image
+                    class="fixed-head-art"
+                    href="assets/alice-hairstyle-v17.webp"
+                    x="0"
+                    y="0"
+                    width="1536"
+                    height="1024"
+                    clip-path="url(#alice-fixed-head)" />
+                </svg>
+              </span>
+            </div>
+            <span
+              class="tea-character tea-rabbit cast-art rabbit-cast"
+              role="img"
+              aria-label="회중시계를 든 흰 토끼">
+            </span>
+            <span
+              class="tea-character tea-queen cast-art queen-cast animated-puppet"
+              role="img"
+              aria-label="찻잔을 들어 올리는 하트 여왕">
+              <svg class="puppet-svg" viewBox="0 0 512 512" aria-hidden="true">
+                <defs>
+                  <mask id="queen-body-mask">
+                    <rect width="512" height="512" fill="white" />
+                    <polygon
+                      points="44,214 80,198 120,200 179,213 176,261 120,266 116,304 89,325 54,300"
+                      fill="black" />
+                  </mask>
+                  <clipPath id="queen-arm-clip">
+                    <polygon
+                      points="44,214 80,198 120,200 179,213 176,261 120,266 116,304 89,325 54,300" />
+                  </clipPath>
+                  <mask id="queen-safe-arm">
+                    <rect width="512" height="512" fill="white" />
+                    <polygon
+                      points="110,0 450,0 460,220 335,260 260,280 224,250 204,200 80,200"
+                      fill="black" />
+                  </mask>
+                  <clipPath id="queen-fixed-head">
+                    <polygon points="110,0 450,0 460,220 335,260 260,280 224,250 204,200 80,200" />
+                  </clipPath>
+                </defs>
+                <image
+                  href="assets/wonderland-cast-v18.webp"
+                  x="-1024"
+                  y="0"
+                  width="1536"
+                  height="1024"
+                  mask="url(#queen-body-mask)" />
+                <g
+                  class="sipping-arm arm-queen"
+                  mask="url(#queen-safe-arm)"
+                  style="transform-origin: 102px 316px">
+                  <g clip-path="url(#queen-arm-clip)">
+                    <image
+                      href="assets/wonderland-cast-v18.webp"
+                      x="-1024"
+                      y="0"
+                      width="1536"
+                      height="1024" />
+                  </g>
+                </g>
+                <image
+                  class="fixed-head-art"
+                  href="assets/wonderland-cast-v18.webp"
+                  x="-1024"
+                  y="0"
+                  width="1536"
+                  height="1024"
+                  clip-path="url(#queen-fixed-head)" />
+              </svg>
+            </span>
+            <span
+              class="tea-character tea-hatter cast-art hatter-cast animated-puppet"
+              role="img"
+              aria-label="찻잔만 살짝 들어 올리는 모자 장수">
+              <svg class="puppet-svg" viewBox="0 0 512 512" aria-hidden="true">
+                <defs>
+                  <mask id="hatter-cup-body">
+                    <rect width="512" height="512" fill="white" />
+                    <polygon
+                      points="125,230 196,230 193,263 180,276 147,274 135,260 126,256"
+                      fill="black" />
+                  </mask>
+                  <clipPath id="hatter-cup-only">
+                    <polygon points="125,230 196,230 193,263 180,276 147,274 135,260 126,256" />
+                  </clipPath>
+                </defs>
+                <image
+                  class="hatter-static-body"
+                  href="assets/wonderland-cast-v18.webp"
+                  x="-1024"
+                  y="-512"
+                  width="1536"
+                  height="1024"
+                  mask="url(#hatter-cup-body)" />
+                <g class="hatter-cup-motion">
+                  <g clip-path="url(#hatter-cup-only)">
+                    <image
+                      href="assets/wonderland-cast-v18.webp"
+                      x="-1024"
+                      y="-512"
+                      width="1536"
+                      height="1024" />
+                  </g>
+                </g>
+              </svg>
+            </span>
+            <span
+              class="tea-character tea-soldiers cast-art soldier-cast"
+              role="img"
+              aria-label="하트와 스페이드 카드 병정">
+            </span>
+            <span
+              class="tea-character tea-cat cast-art cat-cast"
+              role="img"
+              aria-label="체셔 고양이의 미소">
+            </span>
+            <img
+              class="tea-table"
+              src="assets/tea-table-v12.webp"
+              alt="레이스 테이블보 위에 찻잔과 케이크가 차려진 티타임 테이블"
+              draggable="false" />
+            <p class="tea-caption">It's always <em>tea time.</em>
+              <small>시간이 멈춘 오후 6시, 끝나지 않는 티타임.</small>
+            </p>
+            <span class="tea-steam" aria-hidden="true">∿ ∿ ∿</span>
+          </section>
+        </div>
+
+        <svg class="border" preserveAspectRatio="none" viewBox="0 0 1400 900" aria-hidden="true">
+          <rect x="17" y="17" width="1366" height="866" rx="5" />
+        </svg>
+        <div class="info-quilt-backdrop" aria-hidden="true"> </div>
+        <div class="left-rail">
+          <section class="editorial">
+            <p class="eyebrow">A QUILT &amp; COLLAGE EXHIBITION</p>
+            <h1 class="sewn-title" aria-label="ALICE in Wonderland">
+              <svg viewBox="0 0 410 210" aria-hidden="true">
+                <defs>
+                  <pattern id="title-sage" width="12" height="12" patternUnits="userSpaceOnUse">
+                    <rect width="12" height="12" fill="#3d7063" />
+                    <path d="M0 3H12M3 0V12" stroke="#87a68a" stroke-width="4" opacity=".7" />
+                  </pattern>
+                  <pattern id="title-rose" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <rect width="10" height="10" fill="#a74756" />
+                    <path d="M0 3H10M3 0V10" stroke="#d48d94" stroke-width="3" opacity=".6" />
+                  </pattern>
+                  <pattern id="title-blue" width="8" height="8" patternUnits="userSpaceOnUse">
+                    <rect width="8" height="8" fill="#4b7390" />
+                    <path d="M0 2H8M2 0V8" stroke="#91b6c1" stroke-width="2" />
+                  </pattern>
+                  <pattern id="title-gold" width="12" height="12" patternUnits="userSpaceOnUse">
+                    <rect width="12" height="12" fill="#b99a49" />
+                    <circle cx="4" cy="4" r="1.6" fill="#f1df9c" />
+                  </pattern>
+                </defs>
+                <g class="title-main">
+                  <g transform="rotate(-5 42 68)">
+                    <text
+                      x="4"
+                      y="102"
+                      fill="url(#title-sage)"
+                      stroke="#f7edcc"
+                      stroke-width="3"
+                      paint-order="stroke">A</text>
+                    <text
+                      x="4"
+                      y="102"
+                      fill="none"
+                      stroke="#eadbb9"
+                      stroke-width=".7"
+                      stroke-dasharray="2 3">A</text>
+                  </g>
+                  <g transform="rotate(4 129 68)">
+                    <text
+                      x="91"
+                      y="102"
+                      fill="url(#title-rose)"
+                      stroke="#f7edcc"
+                      stroke-width="3"
+                      paint-order="stroke">L</text>
+                    <text
+                      x="91"
+                      y="102"
+                      fill="none"
+                      stroke="#eadbb9"
+                      stroke-width=".7"
+                      stroke-dasharray="2 3">L</text>
+                  </g>
+                  <g transform="rotate(-4 211 68)">
+                    <text
+                      x="173"
+                      y="102"
+                      fill="url(#title-gold)"
+                      stroke="#f7edcc"
+                      stroke-width="3"
+                      paint-order="stroke">I</text>
+                    <text
+                      x="173"
+                      y="102"
+                      fill="none"
+                      stroke="#eadbb9"
+                      stroke-width=".7"
+                      stroke-dasharray="2 3">I</text>
+                  </g>
+                  <g transform="rotate(5 255 68)">
+                    <text
+                      x="217"
+                      y="102"
+                      fill="url(#title-blue)"
+                      stroke="#f7edcc"
+                      stroke-width="3"
+                      paint-order="stroke">C</text>
+                    <text
+                      x="217"
+                      y="102"
+                      fill="none"
+                      stroke="#eadbb9"
+                      stroke-width=".7"
+                      stroke-dasharray="2 3">C</text>
+                  </g>
+                  <g transform="rotate(-3 345 68)">
+                    <text
+                      x="307"
+                      y="102"
+                      fill="url(#title-rose)"
+                      stroke="#f7edcc"
+                      stroke-width="3"
+                      paint-order="stroke">E</text>
+                    <text
+                      x="307"
+                      y="102"
+                      fill="none"
+                      stroke="#eadbb9"
+                      stroke-width=".7"
+                      stroke-dasharray="2 3">E</text>
+                  </g>
+                </g>
+                <path
+                  d="M8 136Q210 113 400 137L393 192Q200 208 14 191Z"
+                  fill="#e8d6aa"
+                  stroke="#b47370"
+                  stroke-width="1.5"
+                  stroke-dasharray="5 4" />
+                <circle
+                  cx="35"
+                  cy="135"
+                  r="21"
+                  fill="#a3b6a0"
+                  stroke="#f0e3bd"
+                  stroke-width="2"
+                  stroke-dasharray="3 3" />
+                <text class="title-in" x="35" y="142" text-anchor="middle">in</text>
+                <text class="title-wonder" x="206" y="177" text-anchor="middle">Wonderland</text>
+                <path d="M365 128Q409 96 404 76" stroke="#a65a69" stroke-width="2" fill="none" />
+                <circle cx="403" cy="72" r="8" fill="#d5b15f" stroke="#826642" stroke-width="1" />
+                <path d="M400 69L406 75M406 69L400 75" stroke="#efe3ba" stroke-width="1" />
+              </svg>
+            </h1>
+            <p class="exhibition-subtitle">이상한 나라의 앨리스 퀼트·콜라주전</p>
+            <p class="intro">천 위에 펼쳐진 이상한 나라<br />퀼트와 콜라주로 만나는 기묘한 티타임에 초대합니다.</p>
+          </section>
+          <section class="time-station" aria-label="토끼굴과 정원 티타임을 오가는 시계">
+            <div class="clock-heading">
+              <p>It’s always six o’clock.<small>바늘을 돌려보세요</small> </p>
+            </div>
+            <div class="clock-row">
+              <div
+                class="clock"
+                role="slider"
+                tabindex="0"
+                aria-label="장면 전환 시계. 바늘을 돌려 토끼굴에서 정원 티타임으로 이동. 오후 6시에 티타임. 방향키로도 조절 가능"
+                aria-valuemin="0"
+                aria-valuemax="180"
+                aria-valuenow="0">
+                <span class="clock-bow" aria-hidden="true"> </span>
+                <svg viewBox="0 0 240 240" class="dial" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="paper">
+                      <stop stop-color="#f3e5ba" />
+                      <stop offset=".8" stop-color="#ded0a2" />
+                      <stop offset="1" stop-color="#a89367" />
+                    </radialGradient>
+                    <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse">
+                      <path d="M0 1H4M1 0V4" stroke="#4b3619" stroke-opacity=".09" />
+                    </pattern>
+                  </defs>
+                  <circle
+                    cx="120"
+                    cy="120"
+                    r="115"
+                    fill="#66503b"
+                    stroke="#be9e66"
+                    stroke-width="4" />
+                  <circle
+                    cx="120"
+                    cy="120"
+                    r="107"
+                    fill="url(#paper)"
+                    stroke="#e3c998"
+                    stroke-width="3" />
+                  <circle
+                    cx="120"
+                    cy="120"
+                    r="101"
+                    fill="url(#weave)"
+                    stroke="#665c43"
+                    stroke-dasharray="1 4" />
+                  <g class="ticks">
+                    <path d="M120.00 32.00L120.00 24.00" />
+                    <path d="M129.62 28.50L130.03 24.53" />
+                    <path d="M139.13 30.01L139.96 26.10" />
+                    <path d="M148.43 32.50L149.67 28.70" />
+                    <path d="M157.42 35.95L159.05 32.30" />
+                    <path d="M164.00 43.79L168.00 36.86" />
+                    <path d="M174.08 45.57L176.43 42.33" />
+                    <path d="M181.56 51.63L184.24 48.66" />
+                    <path d="M188.37 58.44L191.34 55.76" />
+                    <path d="M194.43 65.92L197.67 63.57" />
+                    <path d="M196.21 76.00L203.14 72.00" />
+                    <path d="M204.05 82.58L207.70 80.95" />
+                    <path d="M207.50 91.57L211.30 90.33" />
+                    <path d="M209.99 100.87L213.90 100.04" />
+                    <path d="M211.50 110.38L215.47 109.97" />
+                    <path d="M208.00 120.00L216.00 120.00" />
+                    <path d="M211.50 129.62L215.47 130.03" />
+                    <path d="M209.99 139.13L213.90 139.96" />
+                    <path d="M207.50 148.43L211.30 149.67" />
+                    <path d="M204.05 157.42L207.70 159.05" />
+                    <path d="M196.21 164.00L203.14 168.00" />
+                    <path d="M194.43 174.08L197.67 176.43" />
+                    <path d="M188.37 181.56L191.34 184.24" />
+                    <path d="M181.56 188.37L184.24 191.34" />
+                    <path d="M174.08 194.43L176.43 197.67" />
+                    <path d="M164.00 196.21L168.00 203.14" />
+                    <path d="M157.42 204.05L159.05 207.70" />
+                    <path d="M148.43 207.50L149.67 211.30" />
+                    <path d="M139.13 209.99L139.96 213.90" />
+                    <path d="M129.62 211.50L130.03 215.47" />
+                    <path d="M120.00 208.00L120.00 216.00" />
+                    <path d="M110.38 211.50L109.97 215.47" />
+                    <path d="M100.87 209.99L100.04 213.90" />
+                    <path d="M91.57 207.50L90.33 211.30" />
+                    <path d="M82.58 204.05L80.95 207.70" />
+                    <path d="M76.00 196.21L72.00 203.14" />
+                    <path d="M65.92 194.43L63.57 197.67" />
+                    <path d="M58.44 188.37L55.76 191.34" />
+                    <path d="M51.63 181.56L48.66 184.24" />
+                    <path d="M45.57 174.08L42.33 176.43" />
+                    <path d="M43.79 164.00L36.86 168.00" />
+                    <path d="M35.95 157.42L32.30 159.05" />
+                    <path d="M32.50 148.43L28.70 149.67" />
+                    <path d="M30.01 139.13L26.10 139.96" />
+                    <path d="M28.50 129.62L24.53 130.03" />
+                    <path d="M32.00 120.00L24.00 120.00" />
+                    <path d="M28.50 110.38L24.53 109.97" />
+                    <path d="M30.01 100.87L26.10 100.04" />
+                    <path d="M32.50 91.57L28.70 90.33" />
+                    <path d="M35.95 82.58L32.30 80.95" />
+                    <path d="M43.79 76.00L36.86 72.00" />
+                    <path d="M45.57 65.92L42.33 63.57" />
+                    <path d="M51.63 58.44L48.66 55.76" />
+                    <path d="M58.44 51.63L55.76 48.66" />
+                    <path d="M65.92 45.57L63.57 42.33" />
+                    <path d="M76.00 43.79L72.00 36.86" />
+                    <path d="M82.58 35.95L80.95 32.30" />
+                    <path d="M91.57 32.50L90.33 28.70" />
+                    <path d="M100.87 30.01L100.04 26.10" />
+                    <path d="M110.38 28.50L109.97 24.53" />
+                  </g>
+                  <g class="numerals">
+                    <text x="120" y="43">XII</text>
+                    <text x="201" y="126">III</text>
+                    <text x="120" y="207">VI</text>
+                    <text x="39" y="126">IX</text>
+                  </g>
+                  <text class="dial-signature" x="120" y="156">WONDERLAND</text>
+                  <g class="hour">
+                    <path d="M120 120L115 91L120 70L125 91Z" />
+                  </g>
+                  <g class="hand">
+                    <path class="hand-hit" d="M120 144V42" />
+                    <path class="hand-visible" d="M120 143V44M113 55L120 43L127 55" />
+                    <circle cx="120" cy="44" r="9" />
+                  </g>
+                  <circle
+                    cx="120"
+                    cy="120"
+                    r="7"
+                    fill="#9b3b43"
+                    stroke="#f5db9b"
+                    stroke-width="2" />
+                </svg>
+                <span class="clock-halo" aria-hidden="true"> </span>
+              </div>
+              <div class="time-readout">
+                <span class="mode">천천히 낙하 중</span>
+                <strong class="speed">12:00</strong>
+                <p>조금씩 돌리면 정원이 열려요<br />다시 되돌리면 토끼굴로</p>
+                <button class="time-reset">토끼굴로 돌아가기</button>
+              </div>
+            </div>
+          </section>
+          <section class="wonderland-info" aria-label="전시 관람 안내">
+            <div class="info-signpost" aria-hidden="true">
+              <img src="assets/info-signpost-v22.webp" alt="" draggable="false" />
+              <div class="sign-buttons">
+                <span class="info-sign">DATE</span><span class="info-sign">TIME</span>
+                <span class="info-sign">PLACE</span><span class="info-sign">VISIT</span>
+                <span class="info-sign">HOST</span><span class="info-sign">CONTACT</span>
+              </div></div>
+            <dl class="visit-details">
+              <div class="visit-row visit-date"><dt>전시 기간</dt><dd><strong>2026.12.18</strong><span>— 2027.01.24</span></dd></div>
+              <div class="visit-row"><dt>관람 시간</dt><dd><strong>11:00 — 19:00</strong><small>월요일 휴관</small></dd></div>
+              <div class="visit-row"><dt>전시 장소</dt><dd><strong>성수 텍스타일 스페이스</strong></dd></div>
+              <div class="visit-row"><dt>관람 안내</dt><dd><strong>무료 관람</strong><small>예약 없이 현장 방문</small></dd></div>
+              <div class="visit-row"><dt>기획·주최</dt><dd><strong>스티치 원더랜드</strong></dd></div>
+              <div class="visit-row visit-contact"><dt>문의</dt><dd>stichwonderland@gmail.com</dd></div>
+            </dl></section>
+        </div>
+        <p class="sr-only status" aria-live="polite"> </p>
+      </main>
+    </div>
+  </body>
+</html>
